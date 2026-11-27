@@ -1,0 +1,25 @@
+# Último Bastión — Defensa orbital
+
+Tower defense de apocalipsis alienígena, creado con HTML, CSS y JavaScript puro. No requiere compilación ni dependencias.
+
+## Jugar localmente
+
+Abre `index.html` en un navegador.
+
+## Publicar en GitHub Pages
+
+El repositorio incluye un flujo de GitHub Actions. Al subir cambios a la rama `main`, GitHub compila y publica automáticamente el sitio.
+
+1. En el repositorio, abre **Settings → Pages** y selecciona **GitHub Actions** como fuente de publicación.
+2. Sube los archivos a la rama `main`.
+3. Revisa **Actions → Publicar en GitHub Pages** hasta que termine el primer despliegue. La URL aparecerá en **Settings → Pages**.
+
+## Controles
+
+- Compra una torreta en la tienda; su precio se descuenta de tus créditos y queda equipada. Luego haz clic en un espacio libre del mapa para colocarla. Puedes comprar varias unidades y alternar entre tipos.
+- Haz clic en una torreta existente para seleccionarla, mejorarla o venderla.
+- Lanza las siguientes oleadas desde el centro de mando.
+- La oleada final trae un jefe de 100.000 de vida. Al terminar la oleada 9 tendrás hasta 2 minutos para preparar las defensas.
+- Sobrevive a las diez oleadas y protege el refugio.
+
+El juego guarda todo en memoria mientras la página está abierta; al recargar comienza una partida nueva.
