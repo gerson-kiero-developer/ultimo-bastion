@@ -19,8 +19,8 @@ El repositorio incluye un flujo de GitHub Actions. Al subir cambios a la rama `m
 - Compra una torreta en la tienda; su precio se descuenta de tus créditos y queda equipada. Luego haz clic en un espacio libre del mapa para colocarla. Puedes comprar varias unidades y alternar entre tipos.
 - Haz clic en una torreta existente para seleccionarla, mejorarla o venderla.
 - Lanza las siguientes oleadas desde el centro de mando.
-- La partida tiene 20 oleadas con caminos distintos, más alienígenas y menor vida individual. Al terminar la oleada 19 tendrás hasta 2 minutos para preparar las defensas antes del jefe final, que tiene 100.000 de vida.
-- Sobrevive a las veinte oleadas y protege el refugio.
+- La partida tiene 50 oleadas con caminos distintos, más alienígenas y menor vida individual. Cada 10 oleadas aparece un jefe, con 50.000 de vida más que el anterior y 2 minutos de preparación.
+- Sobrevive a las cincuenta oleadas y protege el refugio.
 
 El juego guarda todo en memoria mientras la página está abierta; al recargar comienza una partida nueva.
 
