@@ -4,3 +4,4 @@
 .flame-icon{color:#ff9b56;background:#34261b}.rocket-icon{color:#ff7962;background:#38221f}.bomber-icon{color:#d5a9ff;background:#2c2136}.laser-icon{color:#ff75a8;background:#351e2b}.tower-list{max-height:390px;overflow-y:auto;padding-right:3px;scrollbar-color:#40543e #111e17;scrollbar-width:thin}
 .sell-button{margin-top:7px}.sell-button>span:first-child,.sell-button .price{color:#ffad83}.sell-button:not(:disabled):hover{border-color:#ba7458}
 .masacre-icon{color:#ff4567;background:#3a1d27}
+.restart-action{width:100%;margin-top:8px;border-color:#594039;color:#ffb394}.restart-action:hover{border-color:#ff9365}
