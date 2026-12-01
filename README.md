@@ -21,6 +21,7 @@ El repositorio incluye un flujo de GitHub Actions. Al subir cambios a la rama `m
 - Haz clic en una torreta existente para seleccionarla, mejorarla o venderla.
 - Gana gemas al completar misiones y derrotar jefes. Cada jefe entrega aleatoriamente entre 100 y 150 gemas. Cada torreta puede desbloquear una habilidad única; desbloquearla cuesta en gemas lo mismo que la torreta cuesta en créditos.
 - Lanza las siguientes oleadas desde el centro de mando.
+- Al contener una oleada, pulsa **Entrar a la siguiente oleada** para continuar; las oleadas no se saltan durante el combate. Activa **Modo Caos** para que una ruleta aplique modificadores aleatorios a los enemigos en cada oleada.
 - La partida tiene 50 oleadas con caminos distintos, más alienígenas y menor vida individual. Cada 10 oleadas aparece un jefe, con 50.000 de vida más que el anterior y 2 minutos de preparación.
 - Sobrevive a las cincuenta oleadas y protege el refugio.
 
