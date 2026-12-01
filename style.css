@@ -5,3 +5,4 @@
 .sell-button{margin-top:7px}.sell-button>span:first-child,.sell-button .price{color:#ffad83}.sell-button:not(:disabled):hover{border-color:#ba7458}
 .masacre-icon{color:#ff4567;background:#3a1d27}
 .restart-action{width:100%;margin-top:8px;border-color:#594039;color:#ffb394}.restart-action:hover{border-color:#ff9365}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div+div{padding-left:9px}.stats span{letter-spacing:1px}.stats strong{font-size:17px}.stats b{font-size:11px}.skill-button .price,.skill-button>span:first-child{color:#d2a0ff}.skill-button:not(:disabled):hover{border-color:#9870bc}
