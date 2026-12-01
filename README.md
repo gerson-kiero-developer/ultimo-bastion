@@ -18,7 +18,7 @@ El repositorio incluye un flujo de GitHub Actions. Al subir cambios a la rama `m
 
 - Compra una torreta en la tienda; su precio se descuenta de tus créditos y queda equipada. Luego haz clic en un espacio libre del mapa para colocarla. Puedes comprar varias unidades y alternar entre tipos.
 - Haz clic en una torreta existente para seleccionarla, mejorarla o venderla.
-- Completa oleadas para ganar gemas (los jefes dan más) y desbloquea una habilidad única para la torreta seleccionada. Las torretas más caras requieren más gemas.
+- Gana gemas al completar misiones y derrotar jefes. Cada jefe entrega aleatoriamente entre 100 y 150 gemas. Cada torreta puede desbloquear una habilidad única; las torretas más caras cuestan más gemas para mejorar.
 - Lanza las siguientes oleadas desde el centro de mando.
 - La partida tiene 50 oleadas con caminos distintos, más alienígenas y menor vida individual. Cada 10 oleadas aparece un jefe, con 50.000 de vida más que el anterior y 2 minutos de preparación.
 - Sobrevive a las cincuenta oleadas y protege el refugio.
