@@ -5,7 +5,7 @@ const lanes=[.20,.28,.36,.44,.52,.60,.68,.76];
 function currentPath(){let n=Math.max(0,wave-1),a=n%8,b=(n+3)%8,c=(n+5)%8,d=(n+2)%8,e=(n+6)%8,f=(n+1)%8;return [[-.04,.52],[.09,.52],[.09,lanes[a]],[.20,lanes[a]],[.20,lanes[b]],[.31,lanes[b]],[.31,lanes[c]],[.42,lanes[c]],[.42,lanes[d]],[.53,lanes[d]],[.53,lanes[e]],[.64,lanes[e]],[.64,lanes[f]],[.75,lanes[f]],[.75,.48],[1.05,.48]]}
 const defs={pulse:{name:'Cañón de pulso',cost:70,range:112,rate:37,damage:13.8,color:'#c0f36b',shot:'#efffb5'},cryo:{name:'Emisor criogénico',cost:95,range:100,rate:50,damage:5,color:'#75d9eb',shot:'#c8f6ff'},rail:{name:'Riel electromagnético',cost:130,range:155,rate:86,damage:44,color:'#ff9c70',shot:'#ffe0b3'},flame:{name:'Lanzallamas',cost:110,range:72,rate:22,damage:4,color:'#ff8a45',shot:'#ffd06b',splash:24,burn:55},rocket:{name:'Lanzacohetes',cost:155,range:160,rate:95,damage:34,color:'#fa755d',shot:'#ffc19a',splash:48},bomber:{name:'Escuadrón bombardero',cost:190,range:190,rate:125,damage:54,color:'#d6a8ff',shot:'#f0d8ff',splash:62},laser:{name:'Torreta láser',cost:165,range:135,rate:18,damage:10,color:'#ff5f9d',shot:'#ffb5d0'},masacre:{name:'Máquina de guerra',cost:250,range:175,rate:5,damage:24,color:'#ff365d',shot:'#ff9eaa'}};
 const skills={pulse:{name:'Sobrecarga de pulso',damage:.30},cryo:{name:'Congelación profunda',slow:.40},rail:{name:'Perforación reforzada',damage:.25},flame:{name:'Combustión prolongada',burn:.50},rocket:{name:'Ojiva expansiva',splash:.35},bomber:{name:'Bombardeo de precisión',damage:.30},laser:{name:'Lente de enfoque',damage:.30},masacre:{name:'Cadencia frenética',rate:.25}};
-const missions=[{id:'kills',goal:100,reward:25},{id:'waves',goal:5,reward:20},{id:'built',goal:8,reward:15},{id:'bosses',goal:1,reward:30}];
+const missions=[{id:'kills',goal:500,reward:125},{id:'waves',goal:15,reward:150},{id:'built',goal:30,reward:100},{id:'bosses',goal:3,reward:300}];
 const chaosEffects=[{name:'HIPERÁGILES',icon:'⚡',detail:'Velocidad +100%',speed:2},{name:'BLINDAJE ALIENÍGENA',icon:'🛡',detail:'Vida +150%',hp:2.5},{name:'TITANES',icon:'☣',detail:'Tamaño +90% · vida +100%',size:1.9,hp:2},{name:'REGENERACIÓN EXTREMA',icon:'✚',detail:'Regeneran 18 de vida por segundo',regen:18},{name:'FURIA TOTAL',icon:'☄',detail:'Velocidad +70% · vida +80%',speed:1.7,hp:1.8}];
 let missionProgress={kills:0,waves:0,built:0,bosses:0},missionClaimed={kills:false,waves:false,built:false,bosses:false};
 let w=0,h=0,grid=25,credits=220,lives=20,wave=0,gems=0,selected=null,stock={pulse:0,cryo:0,rail:0,flame:0,rocket:0,bomber:0,laser:0,masacre:0},towers=[],enemies=[],shots=[],active=false,between=false,finalPrep=false,prepSeconds=120,prepInterval=null,speed=1,frame=0,spawnLeft=0,spawnClock=0,selectedTower=null,toastClock=0,sound=false,gameOver=false,chaosMode=false,chaosSpinning=false,chaosInterval=null,waveEffect=null;
@@ -36,6 +36,8 @@ function sync(){$('credits').textContent=credits;$('lives').textContent=lives;sy
 function showToast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastClock);toastClock=setTimeout(()=>t.classList.remove('show'),1700)}
 
 
+
+
 canvas.addEventListener('pointerdown',e=>{let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=towers.find(t=>Math.hypot(t.x-x,t.y-y)<17);if(hit){selectedTower=hit;sync();return}selectedTower=null;sync();if(nearPath(x,y)){showToast('No puedes construir sobre la ruta enemiga.');return}if(towers.some(t=>Math.hypot(t.x-x,t.y-y)<30)){showToast('Deja espacio entre las torretas.');return}if(!selected||stock[selected]<1){showToast('Compra una torreta en la tienda antes de colocarla.');return}towers.push({x,y,type:selected,level:1,cool:6});missionProgress.built++;stock[selected]--;sync()});
 document.querySelectorAll('.tower-option').forEach(b=>b.addEventListener('click',()=>{let type=b.dataset.tower,d=defs[type];if(credits<d.cost){showToast('Créditos insuficientes para comprar '+d.name+'.');return}credits-=d.cost;stock[type]++;selected=type;selectedTower=null;document.querySelectorAll('.tower-option').forEach(x=>x.classList.toggle('selected',x===b));sync();showToast(d.name+' comprada. Colócala en el campo.')}));
 $('upgradeBtn').addEventListener('click',()=>{if(!selectedTower)return;let cost=80+(selectedTower.level-1)*60;if(credits<cost){showToast('Créditos insuficientes para mejorar.');return}credits-=cost;selectedTower.level++;sync();showToast('Torreta mejorada a nivel '+selectedTower.level+'.')});
@@ -43,32 +45,3 @@ $('skillBtn').addEventListener('click',()=>{if(!selectedTower||selectedTower.ski
 $('nextWaveBtn').addEventListener('click',()=>finalPrep?startFinal():startWave());$('chaosBtn').addEventListener('click',()=>{chaosMode=!chaosMode;$('chaosBtn').textContent=chaosMode?'MODO CAOS: ACTIVADO':'ACTIVAR MODO CAOS';if(chaosMode){bgMusic.pause();startChaosMusic();$('chaosEffect').textContent=active?'La ruleta está girando…':'Se aplicará al iniciar la siguiente oleada.';if(active)spinChaos()}else{stopChaosMusic();startMusic();clearInterval(chaosInterval);chaosInterval=null;chaosSpinning=false;waveEffect=null;$('chaosWheel').classList.remove('spinning');$('chaosEffect').textContent='Modo Caos desactivado'}});$('soundBtn').addEventListener('click',()=>{if(sound){sound=false;stopMusic()}else{sound=true;startMusic()}$('soundBtn').innerHTML=(sound?'♫':'♪')+' <span>'+(sound?'SONIDO':'SILENCIO')+'</span>'});
 $('tutorialBtn').addEventListener('click',()=>$('tutorialDialog').showModal());$('closeTutorial').addEventListener('click',()=>$('tutorialDialog').close());$('startBtn').addEventListener('click',()=>{if(!wave)startWave();$('overlay').classList.add('hidden')});$('waveBtn').addEventListener('click',()=>finalPrep?startFinal():startWave());
 $('speedBtn').addEventListener('click',()=>{speed=speed===1?1.7:1;$('speedBtn').innerHTML=speed===1?'ACELERAR <span>»</span>':'VELOCIDAD 1.7×';$('speedLabel').textContent='VELOCIDAD '+(speed===1?'1×':'1.7×')});
-
-
-$('restartBtn').addEventListener('click',()=>location.reload());
-function endGame(win){gameOver=true;active=false;$('nextWaveBtn').disabled=true;clearInterval(chaosInterval);chaosSpinning=false;$('overlay').classList.remove('hidden');$('overlay').querySelector('.overlay>span').textContent=win?'SECTOR ASEGURADO':'SEÑAL PERDIDA';$('overlay').querySelector('.overlay>b').textContent=win?'LA HUMANIDAD RESISTE':'EL REFUGIO HA CAÍDO';$('startBtn').textContent=win?'VICTORIA · 50 OLEADAS':'REINICIAR DEFENSA';$('startBtn').onclick=()=>location.reload()}
-resize();sync();requestAnimationFrame(update);
-})();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
